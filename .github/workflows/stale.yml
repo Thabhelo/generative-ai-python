@@ -10,6 +10,9 @@ on:
   # Scheduled to run at 1.30 UTC everyday
   - cron: '30 1 * * *'
 
+permissions:
+  contents: read
+
 jobs:
   stale:
 
@@ -19,7 +22,7 @@ jobs:
       pull-requests: write
 
     steps:
-    - uses: actions/stale@v5
+    - uses: actions/stale@f7176fd3007623b69d27091f9b9d4ab7995f0a06
       with:
         repo-token: ${{ secrets.GITHUB_TOKEN }}
         days-before-issue-stale: 14
